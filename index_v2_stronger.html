@@ -312,72 +312,93 @@ body { background: var(--bg); font-family: 'DM Mono', monospace; color: var(--na
 
 <script>
 // ── PLAN ────────────────────────────────────────────────────────────────────
-// Upper/Lower × 2 (desde octubre 2026). Cada ejercicio tiene un `id` estable:
+// Empuje / Tirón / Pierna A / Torso / Pierna B (5 días de 7, desde diciembre 2026). Cada ejercicio tiene un `id` estable:
 // los datos se guardan por id, NO por posición en la tabla. Así se puede
 // reordenar, añadir o quitar ejercicios sin que los pesos se desplacen a otro.
 // Regla: no cambiar nunca el `id` de un ejercicio que ya tiene datos.
+// Regla: un ejercicio que aparece en más de un día (p. ej. en uno de fuerza y en otro de
+// hipertrofia) lleva un `id` distinto por día (sufijo -d1…-d4), para que cada día tenga su propio
+// registro y los pesos/reps de uno no pisen los del otro. Los `id` NO pueden repetirse en el PLAN.
+// Músculos pequeños (bíceps, tríceps): siempre 12–14 reps, así que lo único que cambia entre días es
+// el ejercicio. Cada ejercicio distinto tiene su propio `id` y su propia caja para ver su progreso.
 const PLAN = [
-  {id:1,label:"D1",sub:"Upper · Fuerza",muscles:[
+  {id:1,label:"D1",sub:"Empuje · Fuerza",muscles:[
     {name:"Pecho",color:"var(--pecho)",exercises:[
       {id:"press-converging",ord:1,name:"Press converging (máquina)",series:4,reps:"3–5",rir:"2",rest:"2–3 min",prev:"84",alt:false,note:"Asiento 4."},
       {id:"press-banca-barra",ord:1,name:"Press banca con barra",series:4,reps:"3–5",rir:"2",rest:"2–3 min",prev:"—",alt:true,note:"Alternativa al converging."},
-    ]},
-    {name:"Espalda",color:"var(--espalda)",exercises:[
-      {id:"remo-maquina-pecho-apoyado",ord:1,name:"Remo en máquina pecho apoyado",series:4,reps:"5–6",rir:"2",rest:"2–3 min",prev:"72",alt:false,note:"Pecho apoyado: la lumbar no estabiliza la carga."},
-      {id:"remo-t-pecho-apoyado",ord:1,name:"Remo en T pecho apoyado",series:4,reps:"5–6",rir:"2",rest:"2–3 min",prev:"—",alt:true,note:"Alternativa al remo en máquina."},
-      {id:"jalon-neutro-abierto",ord:2,name:"Jalón al pecho agarre neutro abierto",series:3,reps:"8–10",rir:"1–2",rest:"90–120 s",prev:"63",alt:false,note:"Tira liderando con el codo, no con el bíceps."},
-      {id:"jalon-pecho-normal",ord:2,name:"Jalón al pecho (agarre normal)",series:3,reps:"8–10",rir:"1–2",rest:"90–120 s",prev:"—",alt:true,note:"Alternativa al jalón neutro."},
+      {id:"aperturas-d1",ord:2,name:"Aperturas en máquina",series:3,reps:"10–12",rir:"0–1",rest:"90 s",prev:"—",alt:false,note:"Codo con flexión fija. Parciales en estiramiento opcionales."},
     ]},
     {name:"Hombro",color:"var(--hombro)",exercises:[
       {id:"press-maquina-cerrado",ord:1,name:"Press máquina cerrado",series:3,reps:"5–6",rir:"2",rest:"2–3 min",prev:"54",alt:false,note:"No bloquees el codo con fuerza arriba."},
       {id:"press-mancuernas-sentado",ord:1,name:"Press mancuernas sentado",series:3,reps:"5–6",rir:"2",rest:"2–3 min",prev:"—",alt:true,note:"Alternativa al press en máquina."},
     ]},
     {name:"Tríceps",color:"var(--triceps)",exercises:[
-      {id:"ext-overhead-cuerda",ord:1,name:"Extensión overhead en polea alta con cuerda",series:3,reps:"8–10",rir:"0–1",rest:"90 s",prev:"33",alt:false,note:"Más crecimiento que el pushdown en las tres cabezas (Maeo)."},
-    ]},
-    {name:"Bíceps",color:"var(--biceps)",exercises:[
-      {id:"bayesian",ord:1,name:"Bíceps polea baja una mano (Bayesian)",series:3,reps:"8–10",rir:"0–1",rest:"90 s",prev:"9",alt:false,note:"Buen ejercicio; el ángulo del hombro no aporta crecimiento extra."},
+      {id:"ext-overhead-cuerda",ord:1,name:"Extensión overhead en polea alta con cuerda",series:3,reps:"12–14",rir:"0–1",rest:"90 s",prev:"33",alt:false,note:"Más crecimiento que el pushdown en las tres cabezas (Maeo)."},
     ]},
   ]},
-  {id:2,label:"D2",sub:"Lower · Fuerza",muscles:[
+  {id:2,label:"D2",sub:"Tirón · Fuerza",muscles:[
+    {name:"Espalda",color:"var(--espalda)",exercises:[
+      {id:"remo-maquina-pecho-apoyado",ord:1,name:"Remo en máquina pecho apoyado",series:4,reps:"5–6",rir:"2",rest:"2–3 min",prev:"72",alt:false,note:"Pecho apoyado: la lumbar no estabiliza la carga."},
+      {id:"remo-t-pecho-apoyado",ord:1,name:"Remo en T pecho apoyado",series:4,reps:"5–6",rir:"2",rest:"2–3 min",prev:"—",alt:true,note:"Alternativa al remo en máquina."},
+      {id:"remo-mancuerna-d1",ord:1,name:"Remo con mancuerna",series:4,reps:"5–6",rir:"2",rest:"2–3 min",prev:"—",alt:true,note:"Alternativa al remo principal."},
+      {id:"jalon-neutro-abierto",ord:2,name:"Jalón al pecho agarre neutro abierto",series:3,reps:"8–10",rir:"1–2",rest:"90–120 s",prev:"63",alt:false,note:"Tira liderando con el codo, no con el bíceps."},
+      {id:"jalon-pecho-normal",ord:2,name:"Jalón al pecho (agarre normal)",series:3,reps:"8–10",rir:"1–2",rest:"90–120 s",prev:"—",alt:true,note:"Alternativa al jalón neutro."},
+    ]},
+    {name:"Hombro post.",color:"var(--hombro)",exercises:[
+      {id:"reverse-fly-d2",ord:1,name:"Hombro posterior en polea (reverse fly)",series:3,reps:"12–15",rir:"0–1",rest:"90 s",prev:"—",alt:false,note:"Agarre neutro."},
+      {id:"face-pull-d2",ord:1,name:"Face pull en polea",series:3,reps:"12–15",rir:"0–1",rest:"90 s",prev:"—",alt:true,note:"Alternativa al reverse fly."},
+    ]},
+    {name:"Bíceps",color:"var(--biceps)",exercises:[
+      {id:"bayesian",ord:1,name:"Bíceps polea baja una mano (Bayesian)",series:3,reps:"12–14",rir:"0–1",rest:"90 s",prev:"9",alt:false,note:"Buen ejercicio; el ángulo del hombro no aporta crecimiento extra."},
+    ]},
+  ]},
+  {id:3,label:"D3",sub:"Pierna A · Fuerza",muscles:[
     {name:"Cuádriceps",color:"var(--cuad)",exercises:[
       {id:"sentadilla-libre",ord:1,name:"Sentadilla libre profunda",series:4,reps:"3–5",rir:"2",rest:"3 min",prev:"125",alt:false,note:"Historial lumbar: nunca al fallo."},
       {id:"prensa-d2",ord:1,name:"Prensa de piernas",series:4,reps:"6–8",rir:"2",rest:"3 min",prev:"—",alt:true,note:"Alternativa con menos carga lumbar."},
-      {id:"extensiones-d2",ord:2,name:"Extensiones",series:3,reps:"8–10",rir:"0–1",rest:"90 s",prev:"79",alt:false,note:"Reclina el respaldo si la máquina lo permite."},
+      {id:"bulgara-d2",ord:2,name:"Sentadilla búlgara a una pierna",series:3,reps:"8–10 /pierna",rir:"1–2",rest:"2 min",prev:"—",alt:false,note:"Reps por pierna."},
+      {id:"extensiones-d2",ord:3,name:"Extensiones",series:3,reps:"8–10",rir:"0–1",rest:"90 s",prev:"79",alt:false,note:"Reclina el respaldo si la máquina lo permite."},
     ]},
     {name:"Femoral",color:"var(--fem)",exercises:[
-      {id:"femoral-sentado-d2",ord:1,name:"Femoral sentado",series:4,reps:"8–10",rir:"0–1",rest:"90–120 s",prev:"79",alt:false,note:"Más crecimiento que el tumbado (Maeo)."},
-      {id:"femoral-tumbado",ord:2,name:"Femoral tumbado",series:3,reps:"10–12",rir:"0–1",rest:"90 s",prev:"200",alt:true,note:"Solo si no haces el gemelo."},
+      {id:"femoral-sentado-d2",ord:1,name:"Femoral sentado",series:4,reps:"6–8",rir:"0–1",rest:"90–120 s",prev:"79",alt:false,note:"Más crecimiento que el tumbado (Maeo)."},
+      {id:"femoral-tumbado",ord:2,name:"Femoral tumbado",series:3,reps:"8–10",rir:"0–1",rest:"90 s",prev:"200",alt:false,note:"Pocas series, después del femoral sentado."},
     ]},
     {name:"Gemelo",color:"var(--gemelo)",exercises:[
-      {id:"gemelo-pie",ord:1,name:"Gemelo de pie o en Smith",series:3,reps:"10–15",rir:"0–1",rest:"90 s",prev:"—",alt:false,note:"Pausa abajo, en estiramiento."},
+      {id:"gemelo-pie",ord:1,name:"Gemelo de pie o en Smith",series:1,reps:"10–15",rir:"0–1",rest:"90 s",prev:"—",alt:false,note:"Pausa abajo, en estiramiento."},
     ]},
   ]},
-  {id:3,label:"D3",sub:"Upper · Hipertrofia",muscles:[
+  {id:4,label:"D4",sub:"Torso · Hipertrofia",muscles:[
     {name:"Pecho",color:"var(--pecho)",exercises:[
       {id:"press-inclinado-mancuernas",ord:1,name:"Press inclinado con mancuernas",series:4,reps:"8–10",rir:"1 (últ. 0)",rest:"2 min",prev:"72",alt:false,note:"Banco 30–45°. Baja hasta sentir estiramiento."},
-      {id:"aperturas",ord:2,name:"Aperturas (máquina / polea sentado)",series:3,reps:"10–12",rir:"0–1",rest:"90 s",prev:"66",alt:false,note:"Codo con flexión fija. Parciales en estiramiento opcionales."},
+      {id:"aperturas",ord:2,name:"Aperturas en máquina",series:3,reps:"10–12",rir:"0–1",rest:"90 s",prev:"66",alt:false,note:"Codo con flexión fija. Parciales en estiramiento opcionales."},
+      {id:"aperturas-superior-d3",ord:2,name:"Aperturas superiores (banco inclinado)",series:3,reps:"10–12",rir:"0–1",rest:"90 s",prev:"—",alt:false,note:"Una u otra después del press inclinado."},
     ]},
     {name:"Espalda",color:"var(--espalda)",exercises:[
+      {id:"remo-barra-d3",ord:1,name:"Remo con barra",series:4,reps:"10–12",rir:"2",rest:"90 s",prev:"—",alt:false,note:"Historial lumbar: RIR 2 fijo, nunca al fallo."},
+      {id:"remo-mancuerna-d3",ord:1,name:"Remo con mancuerna",series:4,reps:"10–12",rir:"0–1",rest:"90 s",prev:"—",alt:false,note:"Una de las opciones del remo principal."},
       {id:"remo-polea-cerrado",ord:1,name:"Remo en polea agarre cerrado",series:4,reps:"10–12",rir:"0–1",rest:"90 s",prev:"68",alt:false,note:"Excéntrica controlada 2–3 s."},
       {id:"remo-polea-pecho-apoyado-una-mano",ord:1,name:"Remo en polea pecho apoyado en banco, una mano",series:4,reps:"10–12",rir:"0–1",rest:"90 s",prev:"—",alt:true,note:"Alternativa: el apoyo libera la lumbar."},
-      {id:"pullover-polea",ord:2,name:"Pullover en polea",series:3,reps:"10–12",rir:"0–1",rest:"90 s",prev:"29",alt:false,note:"Dorsal sin implicar la lumbar. Parciales en estiramiento opcionales."},
+      {id:"pullover-polea",ord:1,name:"Pullover en polea",series:3,reps:"10–12",rir:"0–1",rest:"90 s",prev:"29",alt:true,note:"Dorsal sin implicar la lumbar. Parciales en estiramiento opcionales."},
     ]},
     {name:"Hombro",color:"var(--hombro)",exercises:[
-      {id:"elevacion-lateral",ord:1,name:"Elevación lateral (polea o mancuerna)",series:4,reps:"12–15",rir:"0–1",rest:"90 s",prev:"4,5",alt:false,note:"Mismo resultado con ambas. Si falta tiempo, quita 1 serie."},
+      {id:"elevacion-lateral",ord:1,name:"Elevación lateral en polea",series:4,reps:"12–15",rir:"0–1",rest:"90 s",prev:"4,5",alt:false,note:"Si falta tiempo, quita 1 serie."},
     ]},
     {name:"Hombro post.",color:"var(--hombro)",exercises:[
       {id:"reverse-fly",ord:1,name:"Hombro posterior en polea (reverse fly)",series:3,reps:"12–15",rir:"0–1",rest:"90 s",prev:"4,5",alt:false,note:"Agarre neutro."},
       {id:"face-pull",ord:1,name:"Face pull en polea",series:3,reps:"12–15",rir:"0–1",rest:"90 s",prev:"—",alt:true,note:"Alternativa al reverse fly."},
     ]},
     {name:"Bíceps",color:"var(--biceps)",exercises:[
-      {id:"preacher",ord:1,name:"Bíceps preacher",series:3,reps:"8–10",rir:"0–1",rest:"90 s",prev:"12",alt:false,note:"Más braquial que el curl inclinado. Parciales opcionales."},
+      {id:"curl-alterno-d3",ord:1,name:"Curl alterno con mancuernas",series:3,reps:"12–14",rir:"0–1",rest:"90 s",prev:"—",alt:false,note:"Variante del día 3 (el día 1 es en polea)."},
+      {id:"preacher",ord:1,name:"Bíceps preacher",series:3,reps:"12–14",rir:"0–1",rest:"90 s",prev:"12",alt:true,note:"Alternativa al curl alterno."},
+      {id:"curl-inclinado",ord:1,name:"Curl inclinado con mancuernas",series:3,reps:"12–14",rir:"0–1",rest:"90 s",prev:"12",alt:true,note:"Alternativa al curl alterno."},
     ]},
     {name:"Tríceps",color:"var(--triceps)",exercises:[
-      {id:"pushdown",ord:1,name:"Pushdown en polea",series:3,reps:"12–15",rir:"0–1",rest:"90 s",prev:"22",alt:false,note:"Cabezas lateral y medial."},
+      {id:"pushdown",ord:1,name:"Pushdown en polea",series:3,reps:"12–14",rir:"0–1",rest:"90 s",prev:"22",alt:false,note:"Cabezas lateral y medial."},
+      {id:"ext-overhead-polea-una-mano",ord:1,name:"Extensión overhead a una mano en polea alta (de espaldas)",series:3,reps:"12–14",rir:"0–1",rest:"90 s",prev:"—",alt:true,note:"Alternativa al pushdown."},
+      {id:"ext-overhead-mancuerna-una-mano",ord:1,name:"Extensión overhead a una mano (mancuerna)",series:3,reps:"12–14",rir:"0–1",rest:"90 s",prev:"—",alt:true,note:"Alternativa al pushdown."},
     ]},
   ]},
-  {id:4,label:"D4",sub:"Lower · Hipertrofia + Brazos",muscles:[
+  {id:5,label:"D5",sub:"Pierna B · Hipertrofia",muscles:[
     {name:"Cuádriceps",color:"var(--cuad)",exercises:[
       {id:"hack-squat",ord:1,name:"Hack squat (o sentadilla Smith)",series:4,reps:"8–10",rir:"1–2",rest:"2 min",prev:"82",alt:false,note:"Raíl guiado: menos carga lumbar."},
       {id:"prensa-d4",ord:1,name:"Prensa de piernas",series:4,reps:"10–12",rir:"1–2",rest:"2 min",prev:"—",alt:true,note:"Alternativa al hack squat."},
@@ -389,15 +410,19 @@ const PLAN = [
       {id:"rdl-mancuernas",ord:1,name:"RDL con mancuernas",series:3,reps:"8–10",rir:"2",rest:"2 min",prev:"—",alt:true,note:"Alternativa al RDL con barra."},
       {id:"femoral-sentado-d4",ord:2,name:"Femoral sentado",series:3,reps:"10–12",rir:"0–1",rest:"90 s",prev:"79",alt:false,note:"2ª exposición semanal (sustituye al hip thrust)."},
     ]},
-    {name:"Bíceps",color:"var(--biceps)",exercises:[
-      {id:"curl-inclinado",ord:1,name:"Curl inclinado con mancuernas",series:3,reps:"8–10",rir:"0–1",rest:"90 s",prev:"12",alt:false,note:"Más bíceps que el preacher. Parciales opcionales."},
-    ]},
-    {name:"Tríceps",color:"var(--triceps)",exercises:[
-      {id:"ext-overhead-polea-una-mano",ord:1,name:"Extensión overhead a una mano en polea alta (de espaldas)",series:3,reps:"12–15",rir:"0–1",rest:"90 s",prev:"—",alt:false,note:"La polea mantiene la tensión en todo el recorrido."},
-      {id:"ext-overhead-mancuerna-una-mano",ord:1,name:"Extensión overhead a una mano (mancuerna)",series:3,reps:"12–15",rir:"0–1",rest:"90 s",prev:"—",alt:true,note:"Alternativa con mancuerna."},
-    ]},
   ]},
 ];
+
+// Aviso si algún `id` se repite en el PLAN: dos ejercicios con el mismo `id` compartirían registro.
+(function checkPlanIds() {
+  const seen = new Set(), dup = new Set();
+  PLAN.forEach(d => d.muscles.forEach(m => m.exercises.forEach(e => { if (seen.has(e.id)) dup.add(e.id); seen.add(e.id); })));
+  if (dup.size) {
+    const msg = 'PLAN: ids repetidos (se pisarían los datos): ' + [...dup].join(', ');
+    console.error(msg);
+    setTimeout(() => showToast('⚠ ' + msg), 500);
+  }
+})();
 
 // ── MIGRACIÓN DESDE LA RUTINA DE 5 DÍAS ─────────────────────────────────────
 // Los datos antiguos (clave 'gym_v2') se guardaban por posición: semana → día → músculo → ejercicio.
@@ -484,7 +509,42 @@ function getState() {
 }
 function setState(s) { localStorage.setItem('gym_v3', JSON.stringify(s)); }
 
-const EMPTY_EX = () => ({peso:'', series:'', reps:'', rir:null, notas:''});
+// `maquina` (texto libre): el mismo ejercicio en otra máquina se registra y compara por separado,
+// porque los pesos no son equivalentes. Vacío = registros antiguos / sin especificar.
+// Notas: una por ejercicio (no por semana). Se quedan hasta que se editan o se borran.
+// Clave aparte 'gym_v3_notas': { idEjercicio: texto }.
+function getNotas() {
+  try { return JSON.parse(localStorage.getItem('gym_v3_notas') || '{}'); } catch { return {}; }
+}
+function getNota(exId) { return getNotas()[exId] || ''; }
+function setNota(exId, text) {
+  const n = getNotas();
+  if (text) n[exId] = text; else delete n[exId];
+  localStorage.setItem('gym_v3_notas', JSON.stringify(n));
+}
+// Notas antiguas (guardadas por semana): se queda la más reciente de cada ejercicio.
+// Las notas por semana NO se borran de los datos; solo se copian a la nota del ejercicio.
+function notasFromWeeks(state) {
+  const out = {};
+  Object.keys(state || {}).map(Number).filter(w => !isNaN(w)).sort((a,b) => a-b).forEach(w => {
+    Object.keys(state[w] || {}).forEach(id => {
+      const t = state[w][id] && state[w][id].notas;
+      if (t) out[id] = t;
+    });
+  });
+  return out;
+}
+(function migrateNotasIfNeeded() {
+  try {
+    if (localStorage.getItem('gym_v3_notas') !== null) return;
+    const n = notasFromWeeks(getState());
+    if (Object.keys(n).length) localStorage.setItem('gym_v3_notas', JSON.stringify(n));
+  } catch (e) { /* sin migración: las notas por semana siguen intactas en los datos */ }
+})();
+
+const EMPTY_EX = () => ({peso:'', series:'', reps:'', rir:null, notas:'', maquina:''});
+function machKey(d) { return ((d && d.maquina) || '').trim().toLowerCase(); }
+function esc(t) { return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
 function exAt(dayId, mIdx, eIdx) { return PLAN[dayId-1].muscles[mIdx].exercises[eIdx]; }
 
 function getExById(week, exId) {
@@ -576,31 +636,26 @@ function getDayExerciseCount(week, dayId) {
   });
   return t;
 }
-function getPrevPeso(dayId, mIdx, eIdx) {
-  if (currentWeek <= 1) return null;
-  const d = getEx(currentWeek - 1, dayId, mIdx, eIdx);
-  return d.peso ? parseFloat(d.peso) : null;
+// Última semana anterior con peso registrado EN LA MISMA MÁQUINA que el registro actual.
+function getPrevSame(dayId, mIdx, eIdx) {
+  const key = machKey(getEx(currentWeek, dayId, mIdx, eIdx));
+  for (let w = currentWeek - 1; w >= 1; w--) {
+    const d = getEx(w, dayId, mIdx, eIdx);
+    if (d.peso && machKey(d) === key) return { week: w, peso: parseFloat(d.peso) };
+  }
+  return null;
 }
 // Últimas N sesiones con peso registrado para un ejercicio (incluye la semana actual si ya tiene dato).
 function getExerciseHistoryRows(dayId, mIdx, eIdx, limit) {
   const exId = exAt(dayId, mIdx, eIdx).id;
   const s = getState();
+  const key = machKey(s?.[currentWeek]?.[exId]);
   const weeks = Object.keys(s).map(Number).sort((a,b) => a-b);
   const rows = weeks.map(w => {
     const d = s?.[w]?.[exId];
-    return { week: w, peso: d?.peso || null, reps: d?.reps || null, rir: d?.rir };
-  }).filter(r => r.peso);
+    return { week: w, peso: d?.peso || null, reps: d?.reps || null, rir: d?.rir, key: machKey(d) };
+  }).filter(r => r.peso && r.key === key);
   return rows.slice(-limit);
-}
-// Busca hacia atrás la sesión anterior real (con algún dato registrado), aunque haya semanas saltadas.
-function getPrevSession(dayId, mIdx, eIdx) {
-  for (let w = currentWeek - 1; w >= 1; w--) {
-    const d = getEx(w, dayId, mIdx, eIdx);
-    if (d && (d.peso || d.reps || d.series || d.notas)) {
-      return { week: w, notas: d.notas || '' };
-    }
-  }
-  return null;
 }
 function fmt(n, dec=0) {
   if (n === null || n === undefined || isNaN(n)) return '—';
@@ -663,22 +718,25 @@ function renderDay() {
       const rm = calc1RM(st.peso, st.reps, st.rir);
       const intens = calcInt(st.peso, rm);
       const refEf = st.rir !== null ? calcRefEf(ser, st.reps, st.rir) : null;
-      const prevP = getPrevPeso(currentDay, mIdx, eIdx);
+      const prevS = getPrevSame(currentDay, mIdx, eIdx);
+      const prevP = prevS ? prevS.peso : null;
+      const prevLbl = prevS ? `S${String(prevS.week).padStart(2,'0')}` : '';
       const delta = (st.peso && prevP) ? parseFloat(st.peso) - prevP : null;
       const hasData = st.peso || st.reps;
 
       let deltaHtml = '';
       if (currentWeek > 1) {
-        let cls = 'delta-zero', txt = 'Sin datos semana anterior';
+        let cls = 'delta-zero', txt = 'Sin datos previos en esta máquina';
         if (delta !== null) {
           cls = delta > 0 ? 'delta-pos' : delta < 0 ? 'delta-neg' : 'delta-zero';
-          txt = delta > 0 ? `+${delta} kg vs S${String(currentWeek-1).padStart(2,'0')}` :
-                delta < 0 ? `${delta} kg vs S${String(currentWeek-1).padStart(2,'0')}` :
-                `Sin cambio vs S${String(currentWeek-1).padStart(2,'0')}`;
+          const r = Math.round(delta*10)/10;
+          txt = delta > 0 ? `+${r} kg vs ${prevLbl}` :
+                delta < 0 ? `${r} kg vs ${prevLbl}` :
+                `Sin cambio vs ${prevLbl}`;
         } else if (prevP !== null) {
-          txt = `Sem. ant.: ${prevP} kg`;
+          txt = `${prevLbl}: ${prevP} kg`;
         }
-        deltaHtml = `<div class="delta-row"><span>Δ semana anterior</span><span class="delta-val ${cls}">${txt}</span></div>`;
+        deltaHtml = `<div class="delta-row"><span>Δ sesión anterior (misma máquina)</span><span class="delta-val ${cls}">${txt}</span></div>`;
       }
 
       // Histórico mini (últimas 5 sesiones) + nota de la sesión anterior real
@@ -692,11 +750,6 @@ function renderDay() {
       } else {
         miniHistHtml = `<div class="mini-hist-empty">Aún sin histórico</div>`;
       }
-      const prevSession = getPrevSession(currentDay, mIdx, eIdx);
-      const prevNoteHtml = prevSession
-        ? `<div class="prev-note-box"><span class="prev-note-lbl">Nota S${String(prevSession.week).padStart(2,'0')}</span>${prevSession.notas ? prevSession.notas : 'Sin notas en esa sesión.'}</div>`
-        : '';
-
       const rirLabels = ['Al fallo','RIR 1','RIR 2','RIR 3','RIR 4+'];
 
       html += `
@@ -713,13 +766,20 @@ function renderDay() {
               <div class="obj-lbl">Objetivo</div>
               <div><span class="obj-val">${ex.series} series</span><span class="obj-reps">× ${ex.reps} reps${ex.rir ? ` · RIR ${ex.rir}` : ''}${ex.rest ? ` · desc. ${ex.rest}` : ''}</span></div>
             </div>
-            <div class="mini-hist">${miniHistHtml}${prevNoteHtml}</div>
+            <div class="mini-hist">${miniHistHtml}</div>
             <div class="prev-row">
-              <span>${prevP !== null ? `S${String(currentWeek-1).padStart(2,'0')}` : 'Marca anterior'}</span>
+              <span>${prevP !== null ? prevLbl : 'Marca anterior'}</span>
               <span class="prev-val">${prevP !== null ? prevP + ' kg' : ex.prev + ' kg'}</span>
             </div>
             ${ex.note ? `<div style="font-size:11px;color:var(--muted2);margin-bottom:8px;padding:6px 8px;background:var(--bg);border-radius:6px">${ex.note}</div>` : ''}
 
+            <div class="input-group" style="margin-bottom:6px">
+              <div class="input-lbl">Máquina / equipo</div>
+              <input class="num-input maq-input" type="text" maxlength="40" style="font-size:13px;font-weight:600"
+                placeholder="p. ej. Technogym, Hammer, gimnasio B…" value="${esc(st.maquina || '')}"
+                onchange="saveMachine(${currentDay},${mIdx},${eIdx},this.value,'${id}')"
+                id="inp-maq-${id}">
+            </div>
             <div class="input-grid">
               <div class="input-group">
                 <div class="input-lbl">Peso (kg)</div>
@@ -783,7 +843,7 @@ function renderDay() {
             </div>
 
             <textarea class="notes-input" placeholder="Notas..."
-              oninput="saveField(${currentDay},${mIdx},${eIdx},'notas',this.value)">${st.notas||''}</textarea>
+              oninput="setNota('${ex.id}',this.value)">${esc(getNota(ex.id))}</textarea>
           </div>
         </div>`;
     });
@@ -945,12 +1005,17 @@ function renderHistorial() {
 
     day.muscles.forEach((muscle, mIdx) => {
       muscle.exercises.forEach((ex, eIdx) => {
-        const rows = weeks.map(w => {
+        const allRows = weeks.map(w => {
           const d = s?.[w]?.[ex.id];
-          return { week: w, peso: d?.peso || null, reps: d?.reps || null, rir: d?.rir };
+          return { week: w, peso: d?.peso || null, reps: d?.reps || null, rir: d?.rir, key: machKey(d), maq: (d?.maquina || '').trim() };
         }).filter(r => r.peso);
 
-        if (!rows.length) return;
+        // Una tabla por máquina: el mismo ejercicio en otra máquina no se mezcla.
+        const keys = [...new Set(allRows.map(r => r.key))];
+        keys.forEach((key, gi) => {
+        const rows = allRows.filter(r => r.key === key);
+        const maqName = rows[rows.length - 1].maq;
+        const exTitle = ex.name + (maqName ? ` · ${esc(maqName)}` : (keys.length > 1 ? ' · sin especificar' : ''));
 
         const pesos = rows.map(r => parseFloat(r.peso));
         const best = Math.max(...pesos);
@@ -958,14 +1023,14 @@ function renderHistorial() {
         const rms = rows.map(r => calc1RM(r.peso, r.reps));
         const bestRM = Math.max(...rms.filter(Boolean));
 
-        const hid = `hb-${day.id}-${mIdx}-${eIdx}`;
+        const hid = `hb-${day.id}-${mIdx}-${eIdx}-${gi}`;
         const latest = rows[rows.length - 1];
         const latestIsBest = parseFloat(latest.peso) === best;
 
         html += `
           <div class="hist-block">
             <div class="hist-block-hdr" onclick="toggleHistBlock('${hid}', this)">
-              <span class="hist-block-name" style="color:${muscle.color}">${ex.name}</span>
+              <span class="hist-block-name" style="color:${muscle.color}">${exTitle}</span>
               <span class="hist-block-summary">${latest.peso} kg${latestIsBest ? ' ★' : ''}<span class="hist-toggle-arrow">⌄</span></span>
             </div>
             <div class="hist-block-body" id="${hid}">
@@ -1006,9 +1071,9 @@ function renderHistorial() {
         html += `</div>`;
 
         // Gráfica de progresión (desplegable)
-        const chartSvg = buildChart(rows, `${day.id}-${mIdx}-${eIdx}`);
+        const chartSvg = buildChart(rows, `${day.id}-${mIdx}-${eIdx}-${gi}`);
         if (chartSvg) {
-          const cid = `chart-${day.id}-${mIdx}-${eIdx}`;
+          const cid = `chart-${day.id}-${mIdx}-${eIdx}-${gi}`;
           html += `
             <button class="chart-toggle" onclick="toggleChart('${cid}',this)">
               <span>Progresión de peso</span>
@@ -1018,6 +1083,7 @@ function renderHistorial() {
         }
 
         html += `</div></div>`; // cierra hist-block-body y hist-block
+        });
       });
     });
 
@@ -1054,6 +1120,14 @@ function toggleChart(id, btn) {
 function saveField(dayId, mIdx, eIdx, field, value) {
   setEx(currentWeek, dayId, mIdx, eIdx, {[field]: value});
   updateMetrics(dayId, mIdx, eIdx);
+}
+
+// Cambiar la máquina cambia con qué se compara el peso: se redibuja y se mantiene abierta la tarjeta.
+function saveMachine(dayId, mIdx, eIdx, value, id) {
+  setEx(currentWeek, dayId, mIdx, eIdx, {maquina: value.trim()});
+  renderDay();
+  const card = document.getElementById(id);
+  if (card) card.classList.add('open');
 }
 
 function saveRirInput(dayId, mIdx, eIdx, value, id) {
@@ -1176,7 +1250,8 @@ function exportData() {
     version: 2,
     schema: 'by-exercise-id',
     exported: new Date().toISOString(),
-    data: getState()
+    data: getState(),
+    notas: getNotas()
   };
   const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
   const url = URL.createObjectURL(blob);
@@ -1198,10 +1273,14 @@ function importData(event) {
       const data = parsed.data || parsed;
       if (parsed.schema === 'by-exercise-id') {
         setState(data);
+        // Backups anteriores no traen 'notas': se reconstruyen desde las notas por semana.
+        localStorage.setItem('gym_v3_notas', JSON.stringify(parsed.notas || notasFromWeeks(data)));
         showToast('✓ Datos importados correctamente');
       } else {
         // Backup antiguo (por posición, rutina de 5 días): se convierte al formato nuevo.
-        setState(migrateLegacy(data));
+        const mig = migrateLegacy(data);
+        setState(mig);
+        localStorage.setItem('gym_v3_notas', JSON.stringify(notasFromWeeks(mig)));
         showToast('✓ Backup antiguo convertido e importado');
       }
       renderDay();
@@ -1217,6 +1296,7 @@ function importData(event) {
 function clearAllData() {
   if (confirm('¿Borrar todos los datos? Esta acción no se puede deshacer.')) {
     localStorage.removeItem('gym_v3');
+    localStorage.removeItem('gym_v3_notas');
     localStorage.removeItem('gym_v2');
     localStorage.removeItem('gym_v2_pos');
     showToast('✓ Datos borrados');
